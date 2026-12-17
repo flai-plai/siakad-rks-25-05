@@ -55,7 +55,7 @@ class Lecturer extends \yii\db\ActiveRecord
             ['status', 'in', 'range' => array_keys(self::optsStatus())],
             [['code'], 'unique'],
             [['email'], 'unique'],
-            [['study_program_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyProgram::class, 'targetAttribute' => ['study_program_id' => 'id']],
+            [['study_program_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyPrograms::class, 'targetAttribute' => ['study_program_id' => 'id']],
         ];
     }
 
@@ -82,7 +82,7 @@ class Lecturer extends \yii\db\ActiveRecord
      */
     public function getLecturerStudyPrograms()
     {
-        return $this->hasMany(LecturerStudyProgram::class, ['lecturer_id' => 'id']);
+        return $this->hasMany(LecturerStudyPrograms::class, ['lecturer_id' => 'id']);
     }
 
     /**
@@ -102,7 +102,7 @@ class Lecturer extends \yii\db\ActiveRecord
      */
     public function getStudyProgram()
     {
-        return $this->hasOne(StudyProgram::class, ['id' => 'study_program_id']);
+        return $this->hasOne(StudyPrograms::class, ['id' => 'study_program_id']);
     }
 
     /**
@@ -112,7 +112,7 @@ class Lecturer extends \yii\db\ActiveRecord
      */
     public function getStudyPrograms()
     {
-        return $this->hasMany(StudyProgram::class, ['id' => 'study_program_id'])->viaTable('lecturer_study_programs', ['lecturer_id' => 'id']);
+        return $this->hasMany(StudyPrograms::class, ['id' => 'study_program_id'])->viaTable('lecturer_study_programs', ['lecturer_id' => 'id']);
     }
 
     /**
