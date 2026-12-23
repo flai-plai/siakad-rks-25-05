@@ -78,7 +78,15 @@ class SiteController extends Controller
      */
     public function actionIndex(): string
     {
+<<<<<<< HEAD
         $this->redirect(['login']);
+=======
+        if (Yii::$app->user->isGuest) {
+            $this->redirect(['login']);
+            return '';
+        }
+
+>>>>>>> db1fdbffb6b76982cf89b32391c057f3e16f4ebc
         return $this->render('index');
     }
 
@@ -123,7 +131,14 @@ class SiteController extends Controller
      */
     public function actionContact(): Response|string
     {
+<<<<<<< HEAD
         return $this->redirect(['login']);
+=======
+        if (Yii::$app->user->isGuest) {
+            $this->redirect(['login']);
+            return '';
+        }
+>>>>>>> db1fdbffb6b76982cf89b32391c057f3e16f4ebc
 
         $model = new ContactForm();
 
@@ -153,7 +168,15 @@ class SiteController extends Controller
      */
     public function actionAbout(): string
     {
+<<<<<<< HEAD
         $this->redirect(['login']);
+=======
+        if (Yii::$app->user->isGuest) {
+            $this->redirect(['login']);
+            return '';
+        }
+
+>>>>>>> db1fdbffb6b76982cf89b32391c057f3e16f4ebc
         return $this->render('about');
     }
 }
