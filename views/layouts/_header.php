@@ -14,12 +14,18 @@ $items = [
         'url' => ['/site/index'],
     ],
     [
-        'label' => 'About',
-        'url' => ['/site/about'],
+        'label' => 'Gii',
+        'url' => ['/gii'],
+        'visible' => Yii::$app->hasModule('gii'),
     ],
     [
-        'label' => 'Contact',
-        'url' => ['/site/contact'],
+        'label' => 'Study Programs',
+        'url' => ['/study-programs/index'],
+    ],
+    [
+        'label' => 'Courses',
+        'url' => ['/courses/index'],
+        'visible' => !Yii::$app->user->isGuest,
     ],
     [
         'label' => 'Login',

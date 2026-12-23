@@ -18,6 +18,15 @@ final class LoginFormCest
         $I->see('Login', 'h1');
     }
 
+    public function guestsMustLogIn(FunctionalTester $I): void
+    {
+        foreach (['site/index', 'site/about', 'site/contact', 'courses/index'] as $route) {
+            $I->amOnRoute($route);
+            $I->seeElement('#login-form');
+            $I->dontSeeLink('Courses');
+        }
+    }
+
     // demonstrates `amLoggedInAs` method
     public function internalLoginById(FunctionalTester $I)
     {
