@@ -10,6 +10,7 @@ final class ContactFormCest
 {
     public function _before(FunctionalTester $I)
     {
+        $I->amLoggedInAs(100);
         $I->amOnRoute('site/contact');
     }
 

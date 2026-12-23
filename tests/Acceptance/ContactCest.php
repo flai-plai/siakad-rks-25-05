@@ -5,12 +5,16 @@ declare(strict_types=1);
 namespace app\tests\Acceptance;
 
 use app\tests\Support\AcceptanceTester;
+use app\tests\Support\LogsIn;
 use yii\helpers\Url;
 
 final class ContactCest
 {
+    use LogsIn;
+
     public function _before(AcceptanceTester $I)
     {
+        $this->logIn($I);
         $I->amOnPage(Url::toRoute('/site/contact'));
     }
 

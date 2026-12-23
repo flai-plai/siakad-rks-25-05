@@ -15,7 +15,8 @@ $items = [
     ],
     [
         'label' => 'Gii',
-        'url' => ['/site/about'],
+        'url' => ['/gii'],
+        'visible' => Yii::$app->hasModule('gii'),
     ],
     [
         'label' => 'Study Programs',
@@ -24,6 +25,7 @@ $items = [
     [
         'label' => 'Courses',
         'url' => ['/courses/index'],
+        'visible' => !Yii::$app->user->isGuest,
     ],
     [
         'label' => 'Login',
