@@ -20,12 +20,14 @@ $items = [
     ],
    [
         'label' => 'Master Data',
+        'visible' => !Yii::$app->user->isGuest,
         'items' => [
             ['label' => 'Study Programs', 'url' => ['/study-programs/index']],
             ['label' => 'Courses', 'url' => ['/courses/index']],
-            ['label' => 'Lecturers', 'url' => ['/lecturers/index']],
+            ['label' => 'Lecturers', 'url' => ['/lecturer/index']],
             ['label' => 'Students', 'url' => ['/students/index']],
         ],
+    ],
     [
         'label' => 'Login',
         'url' => ['/site/login'],
