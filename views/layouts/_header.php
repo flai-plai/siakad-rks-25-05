@@ -18,7 +18,7 @@ $items = [
         'url' => ['/gii'],
         'visible' => Yii::$app->hasModule('gii'),
     ],
-    [
+   [
         'label' => 'Master Data',
         'visible' => !Yii::$app->user->isGuest,
         'items' => [
