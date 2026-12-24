@@ -19,13 +19,13 @@ $items = [
         'visible' => Yii::$app->hasModule('gii'),
     ],
     [
-        'label' => 'Study Programs',
-        'url' => ['/study-programs/index'],
-    ],
-    [
-        'label' => 'Courses',
-        'url' => ['/courses/index'],
-        'visible' => !Yii::$app->user->isGuest,
+        'label' => 'Master Data',
+        'items' => [
+            ['label' => 'Study Programs', 'url' => ['/study-programs/index']],
+            ['label' => 'Courses', 'url' => ['/courses/index']],
+            ['label' => 'Lecturers', 'url' => ['/lecturers/index']],
+            ['label' => 'Students', 'url' => ['/students/index']],
+        ],
     ],
     [
         'label' => 'Login',
