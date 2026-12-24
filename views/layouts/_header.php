@@ -21,11 +21,19 @@ $items = [
     [
         'label' => 'Master Data',
         'items' => [
+<<<<<<< HEAD
             ['label' => 'Programs Study', 'url' => ['/study-programs/index']],
             ['label' => 'Courses', 'url' => ['/courses/index']],
             ['label' => 'Lecturers', 'url' => ['/lecturers/index']],
             ['label' => 'Student', 'url' => ['/student/index']],
         ]
+=======
+            ['label' => 'Study Programs', 'url' => ['/study-programs/index']],
+            ['label' => 'Courses', 'url' => ['/courses/index']],
+            ['label' => 'Lecturers', 'url' => ['/lecturers/index']],
+            ['label' => 'Students', 'url' => ['/students/index']],
+        ],
+>>>>>>> ee5f13bf727017e692e80eee2c3d736dbc6f5947
     ],
     [
         'label' => 'Login',
