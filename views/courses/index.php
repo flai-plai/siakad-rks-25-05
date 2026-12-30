@@ -29,19 +29,21 @@ $this->params['breadcrumbs'][] = $this->title;
         'columns' => [
             ['class' => 'yii\grid\SerialColumn'],
 
-            'id',
-            'study_program_id',
+            [
+                'attribute' => 'study_program_id',
+                'label' => 'Program Studi',
+                'value' => function (Courses $model) {
+                    return $model->studyProgram ? $model->studyProgram->name : '-';
+                },
+            ],
             'code',
             'name',
             'credit',
-            //'semester',
-            //'is_practice',
-            //'created_at',
             [
                 'class' => ActionColumn::className(),
                 'urlCreator' => function ($action, Courses $model, $key, $index, $column) {
                     return Url::toRoute([$action, 'id' => $model->id]);
-                 }
+                }
             ],
         ],
     ]); ?>

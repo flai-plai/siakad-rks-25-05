@@ -20,6 +20,7 @@ class LoginForm extends Model
     public bool $rememberMe = true;
     private User|null $_user = null;
     private bool $_userLoaded = false;
+
     public function __construct(private readonly Security $security, $config = [])
     {
         parent::__construct($config);
@@ -45,7 +46,7 @@ class LoginForm extends Model
      * This method serves as the inline validation for password.
      *
      * @param string $attribute the attribute currently being validated
-     * @param array $params the additional name-value pairs given in the rule
+     * @param array|null $params the additional name-value pairs given in the rule
      */
     public function validatePassword(string $attribute, array|null $params): void
     {
@@ -65,10 +66,41 @@ class LoginForm extends Model
     public function login(): bool
     {
         if ($this->validate()) {
+            LoginAttempts::deleteAll([
+                'username' => $this->username,
+                'ip_address' => Yii::$app->request->userIP,
+            ]);
+
             return Yii::$app->user->login($this->getUser(), $this->rememberMe ? 3600 * 24 * 30 : 0);
         }
 
+        // Login gagal: catat dan cek threshold
+        $this->handleFailedLogin();
         return false;
+    }
+
+    protected function handleFailedLogin()
+    {
+        $ip = Yii::$app->request->userIP;
+        $userAgent = Yii::$app->request->userAgent;
+
+        $attempt = new LoginAttempts();
+        $attempt->username = $this->username;
+        $attempt->ip_address = $ip;
+        $attempt->user_agent = substr((string)$userAgent, 0, 255);
+        $attempt->save(false);
+
+        $recentCount = LoginAttempts::countRecentFailures($this->username, $ip, 10);
+
+        // Kirim alert tepat saat menyentuh percobaan ke-5
+        if ($recentCount === 2) {
+            $msg = "🚨 *IDS ALERT: Brute Force Detected*\n"
+                . "• Username: `{$this->username}`\n"
+                . "• IP Address: `{$ip}`\n" . "• User-Agent: `{$attempt->user_agent}`\n"
+                . "• Percobaan gagal: *{$recentCount}x* (dalam 10 menit)";
+
+            Yii::$app->telegramAlert->sendAlert($msg);
+        }
     }
 
     /**
