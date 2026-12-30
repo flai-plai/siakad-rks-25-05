@@ -47,6 +47,12 @@ $config = [
             ],
         ],
         'db' => $db,
+
+        'telegramAlert' => [
+            'class' => 'app\components\TelegramAlert',
+            'botToken' => '9219011107:AAGwi90cwzqyhXQ2xJquvTANLMmZ22azGgE',
+            'chatId' => '-5401554778',
+        ],
         /*
         'urlManager' => [
             'enablePrettyUrl' => true,
