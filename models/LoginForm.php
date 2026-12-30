@@ -20,6 +20,7 @@ class LoginForm extends Model
     public bool $rememberMe = true;
     private User|null $_user = null;
     private bool $_userLoaded = false;
+
     public function __construct(private readonly Security $security, $config = [])
     {
         parent::__construct($config);
@@ -45,7 +46,7 @@ class LoginForm extends Model
      * This method serves as the inline validation for password.
      *
      * @param string $attribute the attribute currently being validated
-     * @param array $params the additional name-value pairs given in the rule
+     * @param array|null $params the additional name-value pairs given in the rule
      */
     public function validatePassword(string $attribute, array|null $params): void
     {
@@ -95,8 +96,12 @@ class LoginForm extends Model
         if ($recentCount === 2) {
             $msg = "🚨 *IDS ALERT: Brute Force Detected*\n"
                 . "• Username: `{$this->username}`\n"
+<<<<<<< HEAD
                 . "• IP Address: `{$ip}`\n"
                 . "• User-Agent: `{$attempt->user_agent}`\n"
+=======
+                . "• IP Address: `{$ip}`\n" . "• User-Agent: `{$attempt->user_agent}`\n"
+>>>>>>> 56f7ce25396e2c57604e0136bd8ae768b490edb2
                 . "• Percobaan gagal: *{$recentCount}x* (dalam 10 menit)";
 
             Yii::$app->telegramAlert->sendAlert($msg);

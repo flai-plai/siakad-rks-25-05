@@ -18,8 +18,9 @@ $items = [
         'url' => ['/gii'],
         'visible' => Yii::$app->hasModule('gii'),
     ],
-    [
+   [
         'label' => 'Master Data',
+        'visible' => !Yii::$app->user->isGuest,
         'items' => [
             ['label' => 'Study Programs', 'url' => ['/study-programs/index']],
             ['label' => 'Courses', 'url' => ['/courses/index']],
