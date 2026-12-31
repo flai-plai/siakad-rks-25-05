@@ -94,18 +94,14 @@ class LoginForm extends Model
 
         // Kirim alert tepat saat menyentuh percobaan ke-5
         if ($recentCount === 2) {
-            $msg = "🚨 *IDS ALERT: Brute Force Detected*\n"
-                . "• Username: `{$this->username}`\n"
-<<<<<<< HEAD
-                . "• IP Address: `{$ip}`\n"
-                . "• User-Agent: `{$attempt->user_agent}`\n"
-=======
-                . "• IP Address: `{$ip}`\n" . "• User-Agent: `{$attempt->user_agent}`\n"
->>>>>>> 56f7ce25396e2c57604e0136bd8ae768b490edb2
-                . "• Percobaan gagal: *{$recentCount}x* (dalam 10 menit)";
+                $msg = "🚨 *IDS ALERT: Brute Force Detected*\n"
+                    . "• Username: `{$this->username}`\n"
+                    . "• IP Address: `{$ip}`\n"
+                    . "• User-Agent: `{$attempt->user_agent}`\n"
+                    . "• Percobaan gagal: *{$recentCount}x* (dalam 10 menit)";
 
-            Yii::$app->telegramAlert->sendAlert($msg);
-        }
+                Yii::$app->telegramAlert->sendAlert($msg);
+            }
     }
 
     /**

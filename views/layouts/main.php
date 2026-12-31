@@ -21,15 +21,9 @@ $this->render('_head');
 <body class="d-flex flex-column h-100">
 <?php $this->beginBody() ?>
 
-<<<<<<< HEAD
-<?php if (!Yii::$app->user->isGuest) { ?>
-<?= $this->render('_header') ?>
-<?php } ?>
-=======
 <?php if (!Yii::$app->user->isGuest): ?>
     <?= $this->render('_header') ?>
 <?php endif; ?>
->>>>>>> 56f7ce25396e2c57604e0136bd8ae768b490edb2
 
 <main id="main" class="flex-grow-1" role="main">
     <div class="container">

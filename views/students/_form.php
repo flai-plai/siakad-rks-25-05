@@ -2,6 +2,8 @@
 
 use yii\helpers\Html;
 use yii\widgets\ActiveForm;
+use yii\helpers\ArrayHelper;
+use app\models\StudyPrograms;
 
 /** @var yii\web\View $this */
 /** @var app\models\Students $model */
@@ -12,7 +14,7 @@ use yii\widgets\ActiveForm;
 
     <?php $form = ActiveForm::begin(); ?>
 
-    <?= $form->field($model, 'study_program_id')->textInput(['maxlength' => true]) ?>
+    <?= $form->field($model, 'study_program_id')->dropDownList(ArrayHelper::map(StudyPrograms::find()->all(), 'id', 'name'), ['prompt' => 'Select Study Program']) ?>
 
     <?= $form->field($model, 'nim')->textInput(['maxlength' => true]) ?>
 
@@ -24,9 +26,15 @@ use yii\widgets\ActiveForm;
 
     <?= $form->field($model, 'entry_year')->textInput(['maxlength' => true]) ?>
 
-    <?= $form->field($model, 'status')->dropDownList([ 'active' => 'Active', 'leave' => 'Leave', 'graduated' => 'Graduated', 'inactive' => 'Inactive', ], ['prompt' => '']) ?>
-
-    <?= $form->field($model, 'created_at')->textInput() ?>
+    <?php if ($model->isNewRecord) {
+        $model->status = 'active';
+    } ?>
+    <?= $form->field($model, 'status')->radioList([
+        'active' => 'Active',
+        'leave' => 'Leave',
+        'graduated' => 'Graduated',
+        'inactive' => 'Inactive',
+    ]) ?>
 
     <div class="form-group">
         <?= Html::submitButton('Save', ['class' => 'btn btn-success']) ?>
