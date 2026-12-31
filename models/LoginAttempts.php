@@ -2,6 +2,7 @@
 namespace app\models;
 
 use yii\db\ActiveRecord;
+use yii\db\Expression;
 
 class LoginAttempts extends ActiveRecord
 {
@@ -15,7 +16,8 @@ class LoginAttempts extends ActiveRecord
      */
     public static function countRecentFailures(string $username, string $ip, int $minutes = 10): int
     {
-        $since = date('Y-m-d H:i:s', strtotime("-{$minutes} minutes"));
+        // Gunakan jam database yang juga mengisi attempted_at.
+        $since = new Expression('DATE_SUB(CURRENT_TIMESTAMP, INTERVAL :minutes MINUTE)', [':minutes' => $minutes]);
 
         return (int) self::find()
             ->where(['username' => $username, 'ip_address' => $ip])
